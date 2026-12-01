@@ -1,0 +1,31 @@
+# Cloudflare Pages 响应头配置
+
+# Next.js 构建产物：长期缓存（内容带哈希）
+/_next/static/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# 图片资源：缓存1年（不可变内容）
+/images/*
+  Cache-Control: public, max-age=31536000, immutable
+/logos/*
+  Cache-Control: public, max-age=31536000, immutable
+/banner/*
+  Cache-Control: public, max-age=31536000, immutable
+/*.png
+  Cache-Control: public, max-age=86400
+/*.jpg
+  Cache-Control: public, max-age=86400
+/*.webp
+  Cache-Control: public, max-age=86400
+/*.svg
+  Cache-Control: public, max-age=86400
+
+# HTML 页面：短缓存（变更后快速生效）
+/*.html
+  Cache-Control: public, max-age=0, must-revalidate
+
+# 安全头
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: SAMEORIGIN
+  Referrer-Policy: strict-origin-when-cross-origin
